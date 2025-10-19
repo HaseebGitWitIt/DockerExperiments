@@ -1,0 +1,30 @@
+Run Without docker# From project root
+.\myenv\Scripts\Activate.ps1
+python app.py
+
+Build the docker image
+sudo docker build -t dockerexperiments:latest .
+
+
+Get list of local docker images
+sudo docker images
+sudo docker image ls
+
+
+Inspect docker image
+sudo docker image inspect dockerexperiments:latest
+
+Remove docker image
+# by name:tag
+docker rmi dockerexperiments:latest
+docker rmi <IMAGE_ID>
+
+Export docker image
+sudo docker save dockerexperiments:latest -o .\dockerexperiments_latest.tar
+
+Import docker image
+sudo docker load -i .\dockerexperiments_latest.tar
+
+
+Run the docker image
+sudo docker run --rm -p 5000:5000 dockerexperiments:latest
